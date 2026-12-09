@@ -13,6 +13,10 @@ ENTRY = (
 
 
 def main():
+    # The gate refuses anything outside 1-140 characters, so fail loudly
+    # here instead of shipping an entry the judge never sees.
+    if not (1 <= len(ENTRY) <= 140):
+        raise ValueError(f"entry is {len(ENTRY)} characters, must be 1-140")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
